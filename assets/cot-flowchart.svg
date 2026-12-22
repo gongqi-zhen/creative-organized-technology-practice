@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title desc">
+  <title id="title">Creative Organized Technology のフローチャート</title>
+  <desc id="desc">引いて考える、組み合わせ、試すの3局面。インサイトから使命分析、現状分析、オルタナティブ、システム合成、システム分析、失敗研究、決定、実行、生産、フィードバックへ進む流れ図。</desc>
+  <rect width="1200" height="660" fill="#fffdf7"/>
+
+  <!-- phase tints -->
+  <rect x="0" y="52" width="430" height="553" fill="#f5f7fa"/>
+  <rect x="430" y="52" width="380" height="553" fill="#f8f7f0"/>
+  <rect x="810" y="52" width="390" height="553" fill="#fbf6f0"/>
+
+  <!-- phase headings -->
+  <g font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" fill="#23262b" font-size="18" text-anchor="middle">
+    <text x="215" y="28">I. 引いて考える</text>
+    <text x="620" y="28">II. 組み合わせ</text>
+    <text x="1005" y="28">III. 試す</text>
+  </g>
+  <g font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" fill="#5f646b" font-size="9" letter-spacing="2" text-anchor="middle">
+    <text x="215" y="45">INSIGHT &amp; MISSION</text>
+    <text x="620" y="45">COMBINATION</text>
+    <text x="1005" y="45">TEST &amp; FEEDBACK</text>
+  </g>
+
+  <g stroke="#a2937a" stroke-width="1" stroke-dasharray="4 5">
+    <line x1="430" y1="52" x2="430" y2="605"/>
+    <line x1="810" y1="52" x2="810" y2="605"/>
+  </g>
+
+  <!-- connectors -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+
+
+  <!-- material nodes -->
+  <g fill="#fffdf7" stroke="#1e3a5f" stroke-width="1.4">
+    <circle cx="95" cy="145" r="50"/>
+    <circle cx="95" cy="455" r="50"/>
+    <ellipse cx="250" cy="375" rx="55" ry="26"/>
+  </g>
+  <g font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" fill="#23262b" font-size="13" text-anchor="middle">
+    <text x="95" y="138">技術情報</text>
+    <text x="95" y="154">バンク</text>
+    <text x="95" y="456">環境研究</text>
+    <text x="250" y="376">PMの決定</text>
+  </g>
+
+  <!-- step nodes -->
+  <g fill="#fffdf7" stroke="#1e3a5f" stroke-width="1.4">
+    <rect x="20" y="268" width="150" height="60" rx="2"/>
+    <rect x="195" y="268" width="110" height="60" rx="2"/>
+    <rect x="330" y="268" width="90" height="60" rx="2" stroke="#b4432e" stroke-width="2.4"/>
+    <rect x="570" y="175" width="125" height="42" rx="2"/>
+    <rect x="570" y="225" width="125" height="42" rx="2"/>
+    <rect x="570" y="275" width="125" height="42" rx="2"/>
+    <rect x="570" y="325" width="125" height="42" rx="2"/>
+    <rect x="570" y="445" width="125" height="52" rx="2" stroke="#b4432e" stroke-width="2.4"/>
+    <rect x="860" y="255" width="100" height="52" rx="2"/>
+    <rect x="985" y="255" width="100" height="52" rx="2"/>
+    <circle cx="1140" cy="281" r="36"/>
+    <rect x="830" y="530" width="150" height="38" rx="19"/>
+  </g>
+  <g fill="none" stroke="#1e3a5f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M95 195 V268" marker-end="url(#arrow)"/>
+    <path d="M95 405 V328" marker-end="url(#arrow)"/>
+    <path d="M170 298 H195" marker-end="url(#arrow)"/>
+    <path d="M305 298 H330" marker-end="url(#arrow)"/>
+    <path d="M250 349 V328" marker-end="url(#arrow)"/>
+    <path d="M420 298 H455 V196 H570" marker-end="url(#arrow)"/>
+    <path d="M632 217 V225" marker-end="url(#arrow)"/>
+    <path d="M632 267 V275" marker-end="url(#arrow)"/>
+    <path d="M632 317 V325" marker-end="url(#arrow)"/>
+    <path d="M632 367 V445" marker-end="url(#arrow)"/>
+    <path d="M695 471 H760 V281 H860" marker-end="url(#arrow)"/>
+    <path d="M960 281 H985" marker-end="url(#arrow)"/>
+    <path d="M1085 281 H1104" marker-end="url(#arrow)"/>
+    <path d="M1035 307 V549 H980" marker-end="url(#arrow)"/>
+    <path d="M830 549 H10 V298 H19" marker-end="url(#arrow)"/>
+  </g>
+
+  <g font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" fill="#23262b" font-size="13.5" text-anchor="middle">
+    <text x="95" y="291">インサイト</text>
+    <text x="95" y="309" font-size="9" fill="#4c5158">マスクド・ニード</text>
+    <text x="250" y="299">目標設定</text>
+    <text x="375" y="299">使命分析</text>
+    <text x="632" y="197">現状分析</text>
+    <text x="632" y="247">オルタナティブ</text>
+    <text x="632" y="297">システム合成</text>
+    <text x="632" y="347">システム分析</text>
+    <text x="632" y="472">失敗研究</text>
+    <text x="910" y="282">決定</text>
+    <text x="1035" y="282">実行</text>
+    <text x="1140" y="282">生産</text>
+    <text x="905" y="550">フィードバック</text>
+  </g>
+
+  <!-- step numbers -->
+  <g fill="#1e3a5f">
+    <circle cx="30" cy="278" r="8"/>
+    <circle cx="205" cy="278" r="8"/>
+    <circle cx="340" cy="278" r="8"/>
+    <circle cx="580" cy="185" r="8"/>
+    <circle cx="580" cy="235" r="8"/>
+    <circle cx="580" cy="285" r="8"/>
+    <circle cx="580" cy="335" r="8"/>
+    <circle cx="580" cy="455" r="8"/>
+    <circle cx="870" cy="265" r="8"/>
+    <circle cx="995" cy="265" r="8"/>
+    <circle cx="1112" cy="253" r="8"/>
+    <circle cx="840" cy="540" r="8"/>
+  </g>
+  <g font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" fill="#fffdf7" font-size="8.5" font-weight="700" text-anchor="middle" dominant-baseline="middle">
+    <text x="30" y="278.5">1</text>
+    <text x="205" y="278.5">2</text>
+    <text x="340" y="278.5">3</text>
+    <text x="580" y="185.5">4</text>
+    <text x="580" y="235.5">5</text>
+    <text x="580" y="285.5">6</text>
+    <text x="580" y="335.5">7</text>
+    <text x="580" y="455.5">8</text>
+    <text x="870" y="265.5">9</text>
+    <text x="995" y="265.5">10</text>
+    <text x="1112" y="253.5">11</text>
+    <text x="840" y="540.5">12</text>
+  </g>
+
+  <!-- gates -->
+  <g font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" fill="#b4432e" font-size="9" font-weight="700" letter-spacing="1" text-anchor="middle">
+    <text x="375" y="255">関門</text>
+    <text x="632" y="512">関門</text>
+  </g>
+
+  <text x="600" y="642" text-anchor="middle" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="9" fill="#5f646b">
+    朱色の枠は関門（使命分析・失敗研究）。糸川英夫『創造性組織工学講座』の流れ図をもとにした非公式の再構成。
+  </text>
+</svg>

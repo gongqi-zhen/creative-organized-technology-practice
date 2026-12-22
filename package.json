@@ -1,0 +1,12 @@
+{
+  "name": "creative-practice-workspace",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "創造性組織工学 実践帖。引いて考える、組み合わせ、試す。",
+  "scripts": {
+    "start": "node serve.mjs",
+    "dev": "node serve.mjs",
+    "test": "node --test tests/"
+  }
+}

@@ -76,11 +76,35 @@
 
 ## 参照した考え方
 
-- 糸川英夫『糸川英夫の創造性組織工学講座』（プレジデント社、1993）
-- 田中猪夫『国産ロケットの父 糸川英夫のイノベーション』（日経BP）
+- [糸川英夫『糸川英夫の創造性組織工学講座』（プレジデント社、1993）](https://ndlsearch.ndl.go.jp/books/R100000002-I000002242709)
+- [田中猪夫『国産ロケットの父 糸川英夫のイノベーション』（日経BP）](https://bookplus.nikkei.com/atcl/catalog/24/02/05/01250/)
+- [的川泰宣『やんちゃな独創 — 糸川英夫伝』（日刊工業新聞社、2004）](https://pub.nikkan.co.jp/book/b10019406.html)
 - 田中猪夫「創造性組織工学」連載（CNET Japan / JBpress Innovation Review）
-- ISAS「日本の宇宙開発の父 糸川英夫 生誕100年記念サイト」
-- 的川泰宣「ペンシルロケット物語」（JAXAインタビュー）
+- [ISAS「日本の宇宙開発の父 糸川英夫 生誕100年記念サイト」](https://www.isas.jaxa.jp/j/special/2012/prof.itokawa/)
+- [JAXA「的川泰宣～ペンシルロケット物語～」](https://www.jaxa.jp/article/interview/sp1/prologue_p2_j.html)
+- [日本記者クラブ「国産ロケット」的川泰宣さん勉強会](https://www.jnpc.or.jp/archive/conferences/36519/report)
+- [Natural Earth](https://www.naturalearthdata.com/)（地図データ、パブリックドメイン）
 
 本アプリは個人の学習・実践用に再構成したもので、原著者・出版社・研究会・LLC とは関係ありません。
 図そのものを複製するのではなく、考え方の流れを作業用に整理し、独自の SVG で描いています。
+
+## 構成
+
+```text
+index.html             画面の入口（CSP）
+assets/flowchart.svg / .png  README用の流れ図
+src/flow.js            流れ図・12のレンズ・今日の問い
+src/model.js           データ、組み合わせ、評価、関門、AIへの問い
+src/storage.js         localStorage、移行、バックアップ、ゴミ箱、足跡
+src/editors.js         各ステップの作業画面
+src/cards.js           候補カードA4
+src/itokawa.js         糸川英夫の年譜・足跡・出典
+src/itokawa-map.js     足跡の地図（Natural Earth）
+src/map-data.js        Natural Earth から生成した SVG パス
+src/app.js             ルーティング、イベント、読み書き
+serve.mjs              依存なしの静的サーバー（127.0.0.1）
+scripts/security-check.mjs  サーバーのセキュリティテスト
+docs/method.md         このメモ
+docs/security.md       脅威モデルと限界
+tests/model.test.js    モデルのテスト
+```

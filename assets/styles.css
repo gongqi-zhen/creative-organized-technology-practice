@@ -2893,6 +2893,154 @@ input[type="radio"] {
   color: var(--indigo);
 }
 
+.itokawa-map-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  margin-top: 12px;
+}
+
+.itokawa-map {
+  width: 100%;
+  min-width: 880px;
+  display: block;
+}
+
+.map-panel {
+  fill: #eef3f8;
+  stroke: var(--line);
+}
+
+.map-panel-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  fill: var(--ink);
+  letter-spacing: 0.18em;
+}
+
+.map-compass {
+  font-family: var(--sans);
+  font-size: 9px;
+  fill: var(--muted);
+  letter-spacing: 0.12em;
+}
+
+.map-land {
+  fill: #e8e1d2;
+  stroke: var(--line-strong);
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+
+.map-country {
+  fill: #e8e1d2;
+  stroke: var(--line-strong);
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+
+.map-country.is-focus {
+  fill: #f5dfc7;
+  stroke: var(--vermilion);
+  stroke-width: 1.1;
+}
+
+.map-labels {
+  pointer-events: none;
+}
+
+.map-label {
+  font-family: var(--sans);
+  font-size: 9.5px;
+  fill: #6f6a61;
+  letter-spacing: 0.1em;
+  paint-order: stroke;
+  stroke: var(--paper-2);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.map-label.island {
+  font-size: 9.5px;
+  fill: #6f6557;
+}
+
+.map-label.country {
+  font-size: 10.5px;
+  fill: var(--muted);
+  letter-spacing: 0.14em;
+}
+
+.map-label.water {
+  font-size: 9.5px;
+  fill: #6f8496;
+  letter-spacing: 0.18em;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin-dot {
+  fill: var(--vermilion);
+  stroke: var(--paper-2);
+  stroke-width: 2;
+}
+
+.map-pin-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper-2);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.map-pin:hover .map-pin-dot,
+.map-pin:focus .map-pin-dot {
+  fill: var(--indigo);
+}
+
+.map-pin.unverified .map-pin-dot {
+  fill: var(--paper-2);
+  stroke: var(--vermilion);
+  stroke-width: 2.5;
+  stroke-dasharray: 3 2;
+}
+
+.map-pin.unverified > circle:nth-of-type(3) {
+  fill: var(--vermilion);
+}
+
+.map-pin.unverified:hover .map-pin-dot,
+.map-pin.unverified:focus .map-pin-dot {
+  fill: var(--paper-2);
+  stroke: var(--indigo);
+}
+
+.map-pin.unverified:hover > circle:nth-of-type(3),
+.map-pin.unverified:focus > circle:nth-of-type(3) {
+  fill: var(--indigo);
+}
+
+.map-pin:focus {
+  outline: none;
+}
+
+.map-pin:focus .map-pin-dot {
+  stroke: var(--indigo);
+  stroke-width: 3;
+}
+
+.map-note {
+  font-family: var(--sans);
+  font-size: 9px;
+  fill: var(--muted);
+  letter-spacing: 0.04em;
+}
+
 /* ------------------------------------------------------------------ */
 /* responsive                                                          */
 /* ------------------------------------------------------------------ */
@@ -3296,5 +3444,14 @@ input[type="radio"] {
   .footstep-card,
   .itokawa-timeline li {
     break-inside: avoid;
+  }
+
+  .itokawa-map-scroll {
+    overflow: visible;
+    border: none;
+  }
+
+  .itokawa-map {
+    min-width: 0;
   }
 }

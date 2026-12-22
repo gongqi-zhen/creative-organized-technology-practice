@@ -46,6 +46,7 @@ import {
   ITOKAWA_TIMELINE,
   footstepsMarkdown,
 } from './itokawa.js';
+import { renderItokawaMap } from './itokawa-map.js';
 
 const esc = (v) =>
   String(v ?? '')
@@ -637,9 +638,21 @@ function renderItokawaPage() {
       </section>
 
       <section class="about-section">
-        <h2>きっかけ</h2>
-        <textarea class="input itokawa-intro" rows="4" data-footsteps-intro placeholder="なぜ糸川英夫に惹かれたのか、自由に。">${esc(intro)}</textarea>
-        <p class="field-hint">このメモは、このブラウザに保存されます。</p>
+        <h2>旅の地図</h2>
+        <div class="itokawa-map-scroll">${renderItokawaMap()}</div>
+        <p class="field-hint">
+          ピンを押すと、その場所のメモへ移ります。地図は Natural Earth の国境・陸地データを
+          独自に SVG 化したものです（パブリックドメイン）。
+          狭い画面では横にスクロールできます。
+        </p>
+      </section>
+
+      <section class="about-section">
+        <h2>きっかけ — 的川泰宣さんの話から</h2>
+        <textarea class="input itokawa-intro" rows="5" data-footsteps-intro placeholder="的川泰宣さんの話で印象に残ったこと、糸川英夫に惹かれた理由を、自由に。">${esc(intro)}</textarea>
+        <p class="field-hint">
+          このメモは、このブラウザに保存されます。年譜や場所の記述とは分けて残します。
+        </p>
       </section>
 
       <section class="about-section">
@@ -666,7 +679,7 @@ function renderItokawaPage() {
                 state.footsteps.notes[place.id] ??
                 (place.custom ? place.note : place.seedNote) ??
                 '';
-              return `<article class="footstep-card ${place.unverified ? 'unverified' : ''}">
+              return `<article class="footstep-card ${place.unverified ? 'unverified' : ''}" id="place-${esc(place.id)}">
                 <header class="footstep-head">
                   <div>
                     <span class="footstep-region">${esc(place.region || '足跡')}</span>
@@ -930,6 +943,14 @@ function persistNow() {
 /* ルーティング                                                        */
 /* ------------------------------------------------------------------ */
 
+function focusPlace(id) {
+  const card = document.getElementById(`place-${id}`);
+  if (!card) return;
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const note = card.querySelector('textarea');
+  if (note) note.focus({ preventScroll: true });
+}
+
 function gotoNode(nodeId) {
   const project = getProject();
   if (!project || !NODE_MAP[nodeId]) return;
@@ -951,8 +972,14 @@ function gotoNode(nodeId) {
 /* ------------------------------------------------------------------ */
 
 function onClick(event) {
+  const mapPin = event.target.closest('[data-map-place]');
   const chartNode = event.target.closest('[data-node]');
   const actionEl = event.target.closest('[data-action]');
+
+  if (mapPin) {
+    focusPlace(mapPin.dataset.mapPlace);
+    return;
+  }
 
   if (actionEl) {
     handleAction(actionEl);
@@ -1634,6 +1661,12 @@ function onSubmit(event) {
 
 function onKeydown(event) {
   if (event.key !== 'Enter' && event.key !== ' ') return;
+  const mapPin = event.target.closest('[data-map-place]');
+  if (mapPin) {
+    event.preventDefault();
+    focusPlace(mapPin.dataset.mapPlace);
+    return;
+  }
   const node = event.target.closest('[data-node]');
   if (!node) return;
   event.preventDefault();

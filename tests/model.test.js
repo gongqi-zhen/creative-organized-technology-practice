@@ -26,6 +26,7 @@ import {
 import { toMarkdown } from '../src/markdown.js';
 import { renderCandidateCards } from '../src/cards.js';
 import { footstepsMarkdown } from '../src/itokawa.js';
+import { renderItokawaMap } from '../src/itokawa-map.js';
 
 test('新しいプロジェクトは12ステップの未着手状態で始まる', () => {
   const project = createProject('テスト');
@@ -570,4 +571,24 @@ test('足跡のMarkdownは、年譜・場所・訪問メモ・出典を含む', 
   assert.match(md, /国分寺の記念碑/);
   assert.match(md, /ペンシルロケットの水平発射の地。/);
   assert.match(md, /## 出典/);
+});
+
+test('足跡の地図は7つのピンとNatural Earthの国境データを含む', () => {
+  const svg = renderItokawaMap();
+  assert.equal((svg.match(/data-map-place=/g) ?? []).length, 7);
+  assert.match(svg, /data-map-place="kogai"/);
+  assert.match(svg, /東京・笄小学校/);
+  assert.match(svg, /data-map-place="uchinoura"/);
+  assert.match(svg, /data-map-place="kuwait"/);
+  assert.match(svg, /map-pin unverified/);
+  assert.match(svg, /記憶・要確認/);
+  assert.match(svg, /data-country="Israel"/);
+  assert.match(svg, /data-country="Kuwait"/);
+  assert.match(svg, /class="map-land"/);
+  assert.match(svg, /北海道/);
+  assert.match(svg, /サウジアラビア/);
+  assert.match(svg, /ベエルシェバ/);
+  assert.match(svg, /セデボケル/);
+  assert.match(svg, /Natural Earth/);
+  assert.match(svg, /パブリックドメイン/);
 });
